@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Redirecting…</title>
+    <script>
+      // SPA fallback for hosts like GitHub Pages: load index.html and let the client router handle the path
+      (function () {
+        fetch('/index.html')
+          .then(function (res) { return res.text(); })
+          .then(function (html) {
+            document.open();
+            document.write(html);
+            document.close();
+            // keep the current URL so the SPA router can match it
+            history.replaceState({}, '', location.pathname + location.search + location.hash);
+          })
+          .catch(function () {
+            // if fetching fails, redirect to root
+            location.replace('/');
+          });
+      })();
+    </script>
+  </head>
+  <body>
+    Redirecting…
+  </body>
+</html>
